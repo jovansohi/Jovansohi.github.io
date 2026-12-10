@@ -50,7 +50,7 @@
         <h2 id="bio-h">About me</h2>
         <p>I'm in my final year of Electrical Engineering at UBC Okanagan and finish classes in April 2027. Sixteen months of co-op taught me both halves of hardware work: designing boards, then testing them until I trust them.</p>
         <p>This year I've taken computer architecture, advanced digital system design, VLSI, antennas and power electronics. After I graduate, I want to work in electronics and hardware design: building the PCBs that test ICs, designing power electronics, or working in computer architecture, digital systems, RF or IC design.</p>
-        <p>On my capstone team I'm the technical director, leading the sensing work for a home exercise game for children with crouch gait.</p>
+        <p>On my capstone team I'm the technical director, leading the sensing work for a home exercise game for children with crouch gait. Outside class, I'm the electrical lead for Okanagan Marine Robotics, UBC Okanagan's autonomous underwater vehicle team.</p>
       </div>
       <div>
         <h2>Co-op experience</h2>
@@ -58,18 +58,32 @@
           <h3>Motorola</h3>
           <p class="role">Electronics Design Co-op</p>
           <ul>
-            <li>Designed a power supply, and tested many more</li>
-            <li>Troubleshot boards with high-speed interfaces and embedded media processors</li>
+            <li>Performed system-level troubleshooting on electronic assemblies, identifying critical SDRAM, Ethernet and power failures that led to hardware and firmware refinements for Class 3–8 Power over Ethernet security cameras</li>
+            <li>Designed an isolated Fly-Buck power supply with an adjustable 2.5–7 V output, meeting the UL standard for consumer product I/O</li>
+            <li>Conducted current ripple, voltage ringing and efficiency testing on a Class 3–8 Power over Ethernet flyback PSU, quantifying primary and secondary ringing, output current ripple and efficiency</li>
           </ul>
         </article>
         <article class="xp-item">
-          <h3>Cellula Robotics</h3>
-          <p class="role">Electrical Engineering Co-op</p>
+          <h3>Cellula Robotics Ltd.</h3>
+          <p class="role">Electrical Engineering Co-op, Burnaby, BC, May to December 2025</p>
           <ul>
-            <li>Designed a power supply board, and breakout boards for a GNSS receiver and a serial server</li>
-            <li>Designed an analog temperature sensor for a high-pressure deep-sea canister</li>
-            <li>Designed circuits to fix an SPI chip-select bus issue and to redirect back EMF from a rudder motor</li>
-            <li>Assembled vehicles, and troubleshot and tested them at the subsystem level</li>
+            <li>Designed a MOSFET-based back EMF rejection circuit, verified in LTspice, preventing reverse current flow into the PSU</li>
+            <li>Developed time-delay circuitry using a push-pull configuration, resolving a critical design error that caused a chip-select short on the SPI bus</li>
+            <li>Used KiCad to implement a newly designed power supply filter, reducing PCB footprint by 20% and cost by 70%</li>
+            <li>Led the electrical design of a generic subsea antenna canister, meeting critical safety requirements and reducing its volume by 20% (<a href="projects.html#canister">project details</a>)</li>
+          </ul>
+        </article>
+        <h2 class="xp-subhead">Student design team</h2>
+        <article class="xp-item">
+          <h3>Okanagan Marine Robotics, UBC</h3>
+          <p class="role">Electrical Lead, September 2023 to present</p>
+          <ul>
+            <li>Completed the full electrical assembly of the team's autonomous underwater vehicle (AUV)</li>
+            <li>Gave technical support and oversaw development of 15 electrical systems within the AUV</li>
+            <li>Debugged and repaired critical AUV systems, including the ESC, power distribution board and ESP32</li>
+            <li>Created a harness diagram in Altium to simplify interdisciplinary collaboration and validate system compatibility</li>
+            <li>Directed an Altium workshop, helping 15 members build beginner PCB skills through an STM32 board project</li>
+            <li>Helped the team place 11th of 58 teams and 2nd in Canada at RoboSub 2025, after finishing 15th overall and 3rd in Canada in 2024</li>
           </ul>
         </article>
       </div>
@@ -84,7 +98,7 @@
     <div class="skills">
       <div class="panel">
         <h3>Hardware design</h3>
-        <ul class="chips"><li>Schematic capture</li><li>PCB design in KiCad</li><li>Power supply design</li><li>Analog sensor circuits</li><li>Breakout and interface boards</li></ul>
+        <ul class="chips"><li>Schematic capture</li><li>PCB design in KiCad and Altium</li><li>Wiring harness design</li><li>Power supply design</li><li>Analog sensor circuits</li><li>Breakout and interface boards</li></ul>
       </div>
       <div class="panel">
         <h3>Test and troubleshooting</h3>
@@ -96,7 +110,7 @@
       </div>
       <div class="panel">
         <h3>Simulation and leadership</h3>
-        <ul class="chips"><li>PSIM and PSpice</li><li>AXIEM</li><li>Capstone technical director</li><li>Client specifications</li></ul>
+        <ul class="chips"><li>LTspice, PSIM and PSpice</li><li>AXIEM</li><li>Capstone technical director</li><li>Client specifications</li></ul>
       </div>
     </div>
   </section>
@@ -112,6 +126,21 @@
         <h3>A home exercise game for kids with crouch gait</h3>
         <p>Technical director of a six-person team designing a low-cost knee-angle sensing system with Shine Therapy.</p>
         <span class="go">Read the capstone entry</span>
+      </a>
+      <a class="project-card" href="projects.html#canister">
+        <p class="kind">Co-op project, Cellula Robotics</p>
+        <h3>Generic subsea antenna canister</h3>
+        <p>Led its electrical design, including GNSS and serial-to-Ethernet PCBs in KiCad, and cut its volume by 20%.</p>
+      </a>
+      <a class="project-card" href="projects.html#bms">
+        <p class="kind">Design team project lead, Marine Robotics</p>
+        <h3>Battery management system</h3>
+        <p>A 6-layer battery monitor for the AUV around TI's BQ76952, laid out for 16.8 V at 120 A.</p>
+      </a>
+      <a class="project-card" href="projects.html#ppg">
+        <p class="kind">Course project</p>
+        <h3>Heartbeat PPG sensor</h3>
+        <p>An optical heartbeat monitor, from breadboard and LTspice simulation to a hand-soldered Altium PCB.</p>
       </a>
       <a class="project-card" href="projects.html#tester">
         <p class="kind">Personal project, in progress</p>

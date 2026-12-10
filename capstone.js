@@ -19,29 +19,32 @@
   function along(p, ang, r) { return { x: p.x + r * Math.cos(ang), y: p.y + r * Math.sin(ang) }; }
   function lerp(a, b, s) { return { x: a.x + (b.x - a.x) * s, y: a.y + (b.y - a.y) * s }; }
 
-  /* ---------------- Figure 1: sit-to-stand with a goniometer ---------------- */
+  /* ---------------- Figure 1: sit-to-stand and squat with a goniometer ---------------- */
   function legDemo() {
     var svg = document.getElementById('leg');
     var slider = document.getElementById('rise');
+    var riseLabel = document.getElementById('riseLabel');
     var playBtn = document.getElementById('play');
     var angleOut = document.getElementById('angle');
     var msg = document.getElementById('repMsg');
     if (!svg || !slider) { return; }
     var dots = Array.prototype.slice.call(document.querySelectorAll('#repDots li'));
+    var modeBtns = Array.prototype.slice.call(document.querySelectorAll('.mode-btn'));
 
     var GROUND = 372;
-    // Wall and wall-braced chair (the setup our scope assumes)
-    el('line', { x1: 52, y1: 150, x2: 52, y2: GROUND, 'class': 'wall' }, svg);
-    for (var y = 158; y < GROUND - 8; y += 16) {
-      el('line', { x1: 40, y1: y + 12, x2: 52, y2: y, 'class': 'hatch' }, svg);
-    }
     el('line', { x1: 24, y1: GROUND, x2: 420, y2: GROUND, 'class': 'ground' }, svg);
-    el('line', { x1: 64, y1: 280, x2: 64, y2: 172, 'class': 'chair-leg' }, svg);
-    el('rect', { x: 60, y: 276, width: 108, height: 9, rx: 3, 'class': 'chair' }, svg);
-    el('line', { x1: 68, y1: 285, x2: 68, y2: GROUND, 'class': 'chair-leg' }, svg);
-    el('line', { x1: 160, y1: 285, x2: 160, y2: GROUND, 'class': 'chair-leg' }, svg);
+    // Wall and wall-braced chair (the sit-to-stand setup our scope assumes)
+    var setup = el('g', { 'class': 'setup' }, svg);
+    el('line', { x1: 52, y1: 150, x2: 52, y2: GROUND, 'class': 'wall' }, setup);
+    for (var y = 158; y < GROUND - 8; y += 16) {
+      el('line', { x1: 40, y1: y + 12, x2: 52, y2: y, 'class': 'hatch' }, setup);
+    }
+    el('line', { x1: 64, y1: 280, x2: 64, y2: 172, 'class': 'chair-leg' }, setup);
+    el('rect', { x: 60, y: 276, width: 108, height: 9, rx: 3, 'class': 'chair' }, setup);
+    el('line', { x1: 68, y1: 285, x2: 68, y2: GROUND, 'class': 'chair-leg' }, setup);
+    el('line', { x1: 160, y1: 285, x2: 160, y2: GROUND, 'class': 'chair-leg' }, setup);
 
-    // Game track: a star climbs as the knee straightens
+    // Game track: a star moves with the exercise
     var TX = 400, TY0 = 340, TY1 = 72;
     el('line', { x1: TX, y1: TY0, x2: TX, y2: TY1, 'class': 'track' }, svg);
     var trackFill = el('line', { x1: TX, y1: TY0, x2: TX, y2: TY0, 'class': 'track-fill' }, svg);
@@ -82,30 +85,45 @@
     var A = { x: 222, y: 356 };            // ankle stays planted
     var LS = 92, LT = 90, LK = 104;        // shank, thigh, trunk lengths
     var side = 1;
+    var mode = 'sts';                      // 'sts' = sit-to-stand, 'squat'
 
     function smooth(t) { return t * t * (3 - 2 * t); }
     function pose(t) {
-      var th = 90 * (1 - smooth(t));                  // knee flexion: 90 seated, 0 standing
-      var phi = 14 * Math.sin(Math.PI * t);           // shank tilts forward mid-rise
-      var psi = 6 + 30 * Math.sin(Math.PI * t) - 6 * t; // trunk leans forward, then upright
+      var th, phi, psi, al;
+      if (mode === 'sts') {
+        th = 90 * (1 - smooth(t));                   // 90 seated, 0 standing
+        phi = 14 * Math.sin(Math.PI * t);            // shank tilts forward mid-rise
+        psi = 6 + 30 * Math.sin(Math.PI * t) - 6 * t; // trunk leans forward, then upright
+        al = 16 + 0.95 * psi;
+      } else {
+        th = 90 * smooth(t);                         // 0 standing, 90 at full depth
+        phi = 0.28 * th;                             // knees travel forward over the toes
+        psi = 0.45 * th;                             // trunk leans to keep balance over the feet
+        al = 15 + 0.75 * th;                         // arms reach forward
+      }
       var K = { x: A.x + LS * Math.sin(rad(phi)), y: A.y - LS * Math.cos(rad(phi)) };
       var td = phi - th;
       var H = { x: K.x + LT * Math.sin(rad(td)), y: K.y - LT * Math.cos(rad(td)) };
       var S = { x: H.x + LK * Math.sin(rad(psi)), y: H.y - LK * Math.cos(rad(psi)) };
       var C = { x: S.x + 27 * Math.sin(rad(psi)), y: S.y - 27 * Math.cos(rad(psi)) };
       var sh = lerp(H, S, 0.86);
-      var al = 16 + 0.95 * psi;
       var E = { x: sh.x + 44 * Math.sin(rad(al)), y: sh.y + 44 * Math.cos(rad(al)) };
-      var W = { x: E.x + 40 * Math.sin(rad(al + 32)), y: E.y + 40 * Math.cos(rad(al + 32)) };
+      var W = { x: E.x + 40 * Math.sin(rad(al + 22)), y: E.y + 40 * Math.cos(rad(al + 22)) };
       return { th: th, K: K, H: H, S: S, C: C, sh: sh, E: E, W: W };
     }
 
-    var COUNT_AT = 8, REARM_AT = 70;
-    var armed = true, reps = 0, counting = false;
+    // One rule for both exercises: bending past 70 deg arms a rep, and getting
+    // back to nearly straight (8 deg or less) counts it. The gap is hysteresis,
+    // so a wobble at either end can't double-count.
+    var COUNT_AT = 8, ARM_AT = 70;
+    var armed = false, reps = 0, counting = false;
 
     function setReps(n) {
       reps = n;
       dots.forEach(function (li, i) { li.classList.toggle('done', i < n); });
+    }
+    function idleMsg() {
+      return mode === 'sts' ? 'Stand all the way up to count a rep.' : 'Squat down until the star lights up, then stand back up.';
     }
 
     function update(t) {
@@ -119,8 +137,7 @@
       setLine(upperArm, p.sh, p.E);
       setLine(foreArm, p.E, p.W);
 
-      // Goniometer geometry: flexion is the angle between the thigh's line
-      // (extended past the knee) and the shank.
+      // Flexion is the angle between the thigh's line (extended past the knee) and the shank.
       var aExt = Math.atan2(p.K.y - p.H.y, p.K.x - p.H.x);
       var aSh = Math.atan2(A.y - p.K.y, A.x - p.K.x);
       var d = aSh - aExt;
@@ -153,24 +170,28 @@
 
       angleOut.textContent = Math.round(p.th) + '°';
 
-      var prog = Math.max(0, Math.min(1, (90 - p.th) / 90));
+      // Sit-to-stand: the star climbs as the child rises. Squat: it climbs with depth.
+      var prog = mode === 'sts' ? (90 - p.th) / 90 : p.th / 90;
+      prog = Math.max(0, Math.min(1, prog));
       var sy = TY0 - (TY0 - TY1) * prog;
       trackFill.setAttribute('y2', f(sy));
       star.setAttribute('d', starPath(TX, sy, 16, 7));
 
-      if (armed && p.th <= COUNT_AT) {
+      if (!armed && p.th >= ARM_AT) {
+        armed = true;
+        if (counting && mode === 'squat') { msg.textContent = 'Deep enough. Stand back up to count the rep.'; }
+        if (counting && mode === 'sts' && reps > 0 && reps < 10) { msg.textContent = 'Ready. Stand all the way up for rep ' + (reps + 1) + '.'; }
+      } else if (armed && p.th <= COUNT_AT) {
         armed = false;
-        star.classList.add('lit');
         if (counting) {
           var n = reps >= 10 ? 1 : reps + 1;
           setReps(n);
-          msg.textContent = n === 10 ? 'Rep 10 counted. Set complete!' : 'Rep ' + n + ' counted. Sit back down for the next one.';
+          msg.textContent = n === 10 ? 'Rep 10 counted. Set complete!' :
+            'Rep ' + n + ' counted. ' + (mode === 'sts' ? 'Sit back down for the next one.' : 'Squat again for the next one.');
         }
-      } else if (!armed && p.th >= REARM_AT) {
-        armed = true;
-        star.classList.remove('lit');
-        if (counting && reps > 0 && reps < 10) { msg.textContent = 'Ready. Stand all the way up for rep ' + (reps + 1) + '.'; }
       }
+      // Sit-to-stand lights the star at the top; squat lights it once the squat is deep enough.
+      star.classList.toggle('lit', mode === 'sts' ? (!armed && p.th <= COUNT_AT + 4) : armed);
     }
 
     var raf = null;
@@ -194,16 +215,32 @@
       raf = requestAnimationFrame(frame);
     }
 
+    function setMode(m) {
+      stop();
+      mode = m;
+      modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m ? 'true' : 'false'); });
+      setup.style.display = m === 'sts' ? '' : 'none';
+      if (riseLabel) { riseLabel.textContent = m === 'sts' ? 'Drag to stand up' : 'Drag to squat down'; }
+      armed = false; counting = true;
+      setReps(0);
+      slider.value = 0;
+      update(0);
+      msg.textContent = idleMsg();
+    }
+    modeBtns.forEach(function (b) {
+      b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
+    });
+
     slider.addEventListener('input', function () { stop(); counting = true; update(slider.value / 100); });
     playBtn.addEventListener('click', function () { counting = true; animateRep(); });
 
     update(0);
     if (!reduceMotion) {
-      // One orchestrated moment on load: a demo rep that doesn't count.
+      // One orchestrated moment on load: a demo sit-to-stand that doesn't count.
       setTimeout(function () {
         if (counting) { return; }
         animateRep(function () {
-          if (!counting) { counting = true; msg.textContent = 'Your turn: drag the slider, or play a rep.'; }
+          if (!counting) { counting = true; msg.textContent = 'Your turn: drag the slider, play a rep, or switch to the squat.'; }
         });
       }, 700);
     } else {

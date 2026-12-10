@@ -55,13 +55,17 @@
           <p class="rep-msg" id="repMsg" aria-live="polite">Stand all the way up to count a rep.</p>
         </div>
       </div>
-      <svg id="leg" viewBox="0 0 440 390" role="img" aria-label="Side view of a child rising from a chair braced against a wall. A goniometer at the knee shows the flexion angle, and a star climbs a track on the right as the knee straightens."></svg>
+      <div class="mode-switch" role="group" aria-label="Exercise">
+        <button type="button" class="mode-btn" data-mode="sts" aria-pressed="true">Sit-to-stand</button>
+        <button type="button" class="mode-btn" data-mode="squat" aria-pressed="false">Squat</button>
+      </div>
+      <svg id="leg" viewBox="0 0 440 390" role="img" aria-label="Side view of a child doing the selected exercise, a sit-to-stand from a chair braced against a wall or a squat. A goniometer at the knee shows the flexion angle, and a star on the right tracks progress."></svg>
       <div class="demo-controls">
-        <label for="rise">Drag to stand up</label>
+        <label for="rise" id="riseLabel">Drag to stand up</label>
         <input id="rise" type="range" min="0" max="100" value="0" step="1">
         <button class="btn" id="play" type="button">Play one rep</button>
       </div>
-      <figcaption id="fig1-cap"><strong>Figure 1.</strong> Interactive concept sketch, not our final game. Drag the slider to move from sitting to standing. The knee angle is the only input: the star climbs as the knee straightens, and a rep counts once the knee is nearly straight (8° or less). It re-arms only after the child sits back down (70° or more), so wobbling at the top can't double-count. Ten reps make a set; our engagement spec targets 3 sets of 10.</figcaption>
+      <figcaption id="fig1-cap"><strong>Figure 1.</strong> Interactive concept sketch, not our final game. Pick sit-to-stand or squat, then drag the slider. The knee angle is the only input. A rep is armed once the knee bends past 70° (sitting, or squatting deep enough) and counts when the knee is nearly straight again (8° or less). The gap between the two thresholds means a wobble can't double-count. Ten reps make a set; our engagement spec targets 3 sets of 10.</figcaption>
     </figure>
   </section>
 

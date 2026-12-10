@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Jovan Sohi</title>
-<meta name="description" content="Course and personal hardware projects by Jovan Sohi: a configurable Raspberry Pi HAT tester, a pipelined RISC-V processor, a 32-bit Verilog processor, a buck-boost supply and a dish antenna simulation.">
+<meta name="description" content="Co-op, design team, course and personal hardware projects by Jovan Sohi: a generic subsea antenna canister, an AUV battery management system, a configurable Raspberry Pi HAT tester, a pipelined RISC-V processor, a 32-bit Verilog processor, a buck-boost supply and a dish antenna simulation.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,10 +28,32 @@
 <main id="main" class="wrap">
   <header class="page-head">
     <h1>Projects</h1>
-    <p class="lead">Course and personal projects outside my capstone. Each one says what I did and where it stands. For the capstone, see the <a href="capstone.html">capstone entry</a>.</p>
+    <p class="lead">Co-op, design team, course and personal projects outside my capstone. Each one says what I did and where it stands. For the capstone, see the <a href="capstone.html">capstone entry</a>.</p>
   </header>
 
   <div class="project-list">
+    <article class="panel project" id="canister">
+      <p class="kind">Co-op project, Cellula Robotics, September 2025</p>
+      <h2>Generic subsea antenna canister</h2>
+      <ul class="project-points">
+        <li>Spearheaded the electrical design of a generic antenna canister, meeting critical safety requirements and reducing its volume by 20%</li>
+        <li>Designed a GNSS PCB in KiCad with 100 Mbit/s Ethernet and 100 W power distribution, with power priority for the UPS</li>
+        <li>Designed a 2-layer serial-to-Ethernet server PCB in KiCad, with an isolated power supply and RS-232 communication</li>
+      </ul>
+      <ul class="chips"><li>KiCad</li><li>PCB design</li><li>Power distribution</li><li>Ethernet</li><li>RS-232</li></ul>
+    </article>
+
+    <article class="panel project" id="bms">
+      <p class="kind">Design team project, Okanagan Marine Robotics, October 2024 to March 2025 (project lead)</p>
+      <h2>Battery management system</h2>
+      <ul class="project-points">
+        <li>Did the schematic capture and PCB layout for the first iteration of the AUV's battery monitor, built around TI's BQ76952 BMS IC</li>
+        <li>Split the power planes across 6 layers to limit copper losses at a 16.8 V, 120 A draw and to isolate the ICs</li>
+        <li>Ran Altium Designer power simulations to confirm thermal management and load capability</li>
+      </ul>
+      <ul class="chips"><li>Altium Designer</li><li>Battery management</li><li>High-current PCB layout</li><li>Power simulation</li></ul>
+    </article>
+
     <article class="panel project" id="tester">
       <p class="kind">Personal project, in progress</p>
       <h2>Configurable Pi HAT tester</h2>
@@ -228,6 +250,29 @@
       <h2>Dish antenna in AXIEM</h2>
       <p>A parabolic dish antenna simulated in AXIEM. A dipole feed with a small reflector illuminates the dish, which I approximated as staircased rings across layers because AXIEM is a planar solver. I presented the design and its simulation results in a ten-minute talk.</p>
       <ul class="chips"><li>AXIEM</li><li>Antenna design</li><li>EM simulation</li></ul>
+    </article>
+
+    <article class="panel project" id="bldc">
+      <p class="kind">Course project, electromechanical devices, March 2025 (project lead)</p>
+      <h2>Brushless DC motor</h2>
+      <ul class="project-points">
+        <li>Built a custom 4-pole, 6-slot brushless DC motor for the term project</li>
+        <li>Helped design the stator, rotor and base in SolidWorks for stability and the right air gaps and magnet sizing</li>
+        <li>Wound the Y-connected coils with three strands of 26 AWG wire in parallel to meet the resistance and current targets</li>
+        <li>Troubleshot it with an oscilloscope and multimeter, validating the ESC output, coil impedance and continuity</li>
+      </ul>
+      <ul class="chips"><li>Motor design</li><li>SolidWorks</li><li>Winding design</li><li>Oscilloscope debugging</li></ul>
+    </article>
+
+    <article class="panel project" id="ppg">
+      <p class="kind">Course project, UBC, March 2025</p>
+      <h2>Heartbeat PPG sensor</h2>
+      <ul class="project-points">
+        <li>Built a breadboard prototype from an optical sensor, a transimpedance amplifier, a comparator and a monostable multivibrator</li>
+        <li>Used LTspice for schematic capture and simulation to confirm the output met the project requirements</li>
+        <li>Moved the design onto a custom Altium PCB and hand-soldered the through-hole parts to make a working heartbeat monitor</li>
+      </ul>
+      <ul class="chips"><li>Analog front end</li><li>LTspice</li><li>Altium Designer</li><li>Soldering</li></ul>
     </article>
   </div>
 </main>
