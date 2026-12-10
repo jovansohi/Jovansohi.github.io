@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Jovan Sohi</title>
-<meta name="description" content="Co-op, design team, course and personal hardware projects by Jovan Sohi: a generic subsea antenna canister, an AUV battery management system, a configurable Raspberry Pi HAT tester, a pipelined RISC-V processor, a 32-bit Verilog processor, a buck-boost converter and a dish antenna simulation.">
+<meta name="description" content="Co-op, design team, course and personal hardware projects by Jovan Sohi: a generic subsea antenna canister, an AUV battery management system, a configurable Raspberry Pi HAT tester, a pipelined RISC-V processor, a 3-bit CMOS adder, a 32-bit Verilog processor, a buck-boost converter and a dish antenna simulation.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +44,17 @@
       <h2>Pipelined RISC-V processor</h2>
       <p>My solo follow-on to the group <a href="#processor">32-bit processor</a>. This time I'm designing the whole processor myself: a pipelined RISC-V core in Verilog that builds on what I learned from that project and from computer architecture. The goal is to implement it on my Digilent CMOD S7 FPGA.</p>
       <ul class="chips"><li>RISC-V</li><li>Pipelining</li><li>Verilog</li><li>FPGA</li></ul>
+    </article>
+
+    <article class="panel project" id="adder">
+      <p class="kind">Course project, VLSI, fall 2026</p>
+      <h2>3-bit CMOS adder in 130 nm</h2>
+      <ul class="project-points">
+        <li>Designed the CMOS logic gates, then calculated delay and sized the transistors</li>
+        <li>Built the schematic in Cadence Virtuoso and verified it with transient analysis</li>
+        <li>Drew the layout and passed DRC and LVS</li>
+      </ul>
+      <ul class="chips"><li>Cadence Virtuoso</li><li>130 nm CMOS</li><li>Transistor sizing</li><li>Layout, DRC and LVS</li></ul>
     </article>
 
     <article class="panel project" id="antenna">
