@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capstone: a home exercise game for kids with crouch gait | Jovan Sohi</title>
-<meta name="description" content="Jovan Sohi's ePortfolio entry for the UBC Okanagan engineering capstone: a low-cost system that measures knee angle and turns home physiotherapy exercises into a game for children with crouch gait.">
+<meta name="description" content="Jovan Sohi's ePortfolio entry for the UBC Okanagan engineering capstone: gamifying at-home physiotherapy exercises to increase engagement for children with crouch gait.">
 <meta property="og:title" content="Capstone: a home exercise game for kids with crouch gait">
 <meta property="og:description" content="Team HHPS S17, UBC Okanagan engineering capstone. Technical director: Jovan Sohi.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -33,7 +33,7 @@
   <section class="hero wrap" aria-labelledby="title">
     <div class="hero-text">
       <h1 id="title">Helping kids with crouch gait finish their home exercises</h1>
-      <p class="lead">Children with crouch gait are given strengthening exercises to do at home, and many don't keep them up. My capstone team is designing a low-cost system that measures the knee angle during two exercises, sit-to-stand and squat, and turns every rep into progress in a game.</p>
+      <p class="lead">Children with crouch gait are given strengthening exercises to do at home, and many don't keep them up. My capstone team's goal is to gamify those exercises to increase engagement: a low-cost, at-home system that gives children real-time feedback on their prescribed exercises, starting with sit-to-stand and squat.</p>
       <dl class="facts">
         <div><dt>Course</dt><dd>Engineering capstone, UBC Okanagan, 2026–27</dd></div>
         <div><dt>Team</dt><dd>HHPS S17: six students in mechanical, electrical and computer engineering</dd></div>
@@ -65,7 +65,7 @@
         <input id="rise" type="range" min="0" max="100" value="0" step="1">
         <button class="btn" id="play" type="button">Play one rep</button>
       </div>
-      <figcaption id="fig1-cap"><strong>Figure 1.</strong> Interactive concept sketch, not our final game. Pick sit-to-stand or squat, then drag the slider. The knee angle is the only input. A rep is armed once the knee bends past 70° (sitting, or squatting deep enough) and counts when the knee is nearly straight again (8° or less). The gap between the two thresholds means a wobble can't double-count. Ten reps make a set; our engagement spec targets 3 sets of 10.</figcaption>
+      <figcaption id="fig1-cap"><strong>Figure 1.</strong> Interactive concept sketch, not our final game. Pick sit-to-stand or squat, then drag the slider. In this sketch, the knee angle is the only input. A rep is armed once the knee bends past 70° (sitting, or squatting deep enough) and counts when the knee is nearly straight again (8° or less). The gap between the two thresholds means a wobble can't double-count. Ten reps make a set; our engagement spec targets 3 sets of 10.</figcaption>
     </figure>
   </section>
 
@@ -176,7 +176,7 @@
             <div class="narrowed">
               <p><strong>Who</strong>Children 6 to 14 with crouch gait, cleared by their physio</p>
               <p><strong>What</strong>Sit-to-stand and squat, which strengthen quads and glutes</p>
-              <p><strong>Measured</strong>Knee flexion and extension, without anything invasive</p>
+              <p><strong>Measured</strong>How the child moves, starting with knee flexion and extension</p>
               <p><strong>Where</strong>At home, beside a sturdy chair braced against a wall</p>
             </div>
             <figcaption id="fig3-cap"><strong>Figure 3.</strong> The three scopes our team drafted, and the scope we settled on with Shine Therapy. Our problem statement draws on the first two: the “engaging” part and the “real-time feedback” part.</figcaption>
@@ -224,7 +224,7 @@
         <p class="when">December, now</p>
         <div class="step-body">
           <h3>Entering the solution space</h3>
-          <p>Concept generation is under way. Three ways of sensing the knee angle, including my coil-coupling proposal, go into concept selection in January, where each is scored against the weighted criteria (Figures 5 to 7).</p>
+          <p>Concept generation is under way, and I'm leading the direction of our solution space. The three solutions I'm exploring, a coil-coupling knee sleeve, IMU integration and external electromagnetic tracking, go into concept selection in January, where each is scored against the weighted criteria (Figures 5 to 7).</p>
         </div>
       </li>
     </ol>
@@ -302,35 +302,33 @@
   <!-- Engineering view: concepts -->
   <section class="section wrap" id="concepts" aria-labelledby="concepts-h">
     <div class="section-head">
-      <h2 id="concepts-h">Three ways to sense the knee</h2>
-      <p>These are the concepts going into January's selection. None is built yet, so the notes under each sketch are what we'll test, not results. The coil-coupling sleeve is my proposal.</p>
+      <h2 id="concepts-h">Three solutions I'm exploring</h2>
+      <p>As we enter the solution space, these are the three directions I'm exploring for acquiring motion data and feeding it to the game. They go into concept selection in January. None is built yet, so the notes under each sketch are what we'll test, not results.</p>
     </div>
     <figure aria-labelledby="fig7-cap" style="margin:0">
       <div class="concepts">
         <article class="panel concept">
-          <svg viewBox="0 0 240 170" role="img" aria-label="Sketch: a tablet camera on a stand watches a child mid-squat, with tracked points on the shoulder, hip, knee and ankle">
+          <svg viewBox="0 0 240 170" role="img" aria-label="Sketch: a knee sleeve holding one coil above and one below the knee, with magnetic field lines between them">
             <line class="sk-ground" x1="8" y1="160" x2="232" y2="160"/>
-            <path class="sk-fov" d="M41 80 L226 22 L226 158 Z"/>
-            <path class="sk-line" d="M31 160 L41 134 L51 160"/>
-            <rect class="sk-device" x="19" y="70" width="44" height="64" rx="7"/>
-            <circle cx="41" cy="80" r="3.5" fill="#2445D6"/>
-            <path class="sk-limb" d="M184 108 L152 124 L168 154 L150 156" stroke-linejoin="round"/>
-            <line class="sk-limb" x1="184" y1="108" x2="168" y2="66"/>
-            <line class="sk-limb" x1="168" y1="72" x2="142" y2="88" style="stroke-width:9"/>
-            <circle class="sk-head" cx="164" cy="49" r="11"/>
-            <path class="sk-pose" d="M168 66 L184 108 L152 124 L168 154"/>
-            <circle class="sk-dot" cx="168" cy="66" r="4.5"/>
-            <circle class="sk-dot" cx="184" cy="108" r="4.5"/>
-            <circle class="sk-dot" cx="152" cy="124" r="4.5"/>
-            <circle class="sk-dot" cx="168" cy="154" r="4.5"/>
-            <text class="sk-text" x="19" y="62">camera</text>
+            <path class="sk-limb" d="M54 38 L150 90 L122 150 L156 154" stroke-linejoin="round"/>
+            <polyline class="sk-sleeve" points="109.7,68.2 150,90 137.4,117" opacity=".92"/>
+            <path class="sk-field" d="M127 66 C 196 50, 206 124, 148 118"/>
+            <path class="sk-field" d="M125 79 C 170 80, 172 106, 146 104"/>
+            <g transform="translate(121.2 74.4) rotate(28.4)" class="sk-coil">
+              <ellipse cx="-6" cy="0" rx="3.2" ry="10"/><ellipse cx="0" cy="0" rx="3.2" ry="10"/><ellipse cx="6" cy="0" rx="3.2" ry="10"/>
+            </g>
+            <g transform="translate(141 109.2) rotate(115)" class="sk-coil">
+              <ellipse cx="-6" cy="0" rx="3.2" ry="10"/><ellipse cx="0" cy="0" rx="3.2" ry="10"/><ellipse cx="6" cy="0" rx="3.2" ry="10"/>
+            </g>
+            <text class="sk-text" x="62" y="88">coil</text>
+            <text class="sk-text" x="96" y="130">coil</text>
           </svg>
-          <h3>Camera pose tracking</h3>
-          <p>A tablet or phone camera estimates where the hip, knee and ankle are.</p>
+          <h3>Coil-coupling knee sleeve</h3>
+          <p>A knee sleeve holds one coil above the joint and one below. The magnetic coupling between them changes as the knee bends, so the sleeve itself becomes the sensor.</p>
           <ul class="tradeoffs">
-            <li>Nothing to wear or put on</li>
-            <li>Films a child at home, so privacy and minimal data collection are central</li>
-            <li>The child has to stay in frame, in decent light</li>
+            <li>No camera, and no line of sight needed</li>
+            <li>One sleeve to put on</li>
+            <li>Needs calibration, and nearby metal such as a chair frame can distort the field</li>
           </ul>
         </article>
 
@@ -351,46 +349,40 @@
             <text class="sk-text" x="60" y="22">IMU on thigh</text>
             <text class="sk-text" x="44" y="128">IMU on shin</text>
           </svg>
-          <h3>Two motion sensors (IMUs)</h3>
-          <p>Small sensors strapped to the thigh and shin. The knee angle is the difference between their tilts.</p>
+          <h3>IMU integration</h3>
+          <p>Motion sensors on the thigh and shin. The knee angle comes from the difference between their tilts, and sensors on the foot and pelvis would extend it to the ankle and hip.</p>
           <ul class="tradeoffs">
             <li>Published studies show two IMUs can track knee bending</li>
             <li>Readings drift and need calibrating</li>
-            <li>Two straps add setup steps</li>
+            <li>Each sensor adds a strap and a setup step</li>
           </ul>
         </article>
 
-        <article class="panel concept mine">
-          <p class="badge">My proposal</p>
-          <svg viewBox="0 0 240 170" role="img" aria-label="Sketch: a knee sleeve holding one coil above and one below the knee, with magnetic field lines between them and an external field source nearby">
+        <article class="panel concept">
+          <svg viewBox="0 0 240 170" role="img" aria-label="Sketch: a field generator beside the leg sets up a magnetic field, and small sensors on the thigh, shin and foot track each segment in 3D">
             <line class="sk-ground" x1="8" y1="160" x2="232" y2="160"/>
-            <path class="sk-limb" d="M54 38 L150 90 L122 150 L156 154" stroke-linejoin="round"/>
-            <polyline class="sk-sleeve" points="109.7,68.2 150,90 137.4,117" opacity=".92"/>
-            <path class="sk-field" d="M127 66 C 196 50, 206 124, 148 118"/>
-            <path class="sk-field" d="M125 79 C 170 80, 172 106, 146 104"/>
-            <g transform="translate(121.2 74.4) rotate(28.4)" class="sk-coil">
-              <ellipse cx="-6" cy="0" rx="3.2" ry="10"/><ellipse cx="0" cy="0" rx="3.2" ry="10"/><ellipse cx="6" cy="0" rx="3.2" ry="10"/>
-            </g>
-            <g transform="translate(141 109.2) rotate(115)" class="sk-coil">
-              <ellipse cx="-6" cy="0" rx="3.2" ry="10"/><ellipse cx="0" cy="0" rx="3.2" ry="10"/><ellipse cx="6" cy="0" rx="3.2" ry="10"/>
-            </g>
-            <rect class="sk-device" x="190" y="14" width="40" height="24" rx="5"/>
-            <path class="sk-field" d="M186 44 A16 16 0 0 1 182 26"/>
-            <path class="sk-field" d="M178 52 A26 26 0 0 1 172 22"/>
-            <text class="sk-text" x="170" y="56">field source</text>
-            <text class="sk-text" x="62" y="88">coil</text>
-            <text class="sk-text" x="96" y="130">coil</text>
+            <path class="sk-field" d="M70 135 A33 33 0 0 0 37 102"/>
+            <path class="sk-field" d="M104 135 A67 67 0 0 0 37 68"/>
+            <path class="sk-field" d="M138 135 A101 101 0 0 0 37 34"/>
+            <path class="sk-field" d="M172 135 A135 135 0 0 0 37 0"/>
+            <rect class="sk-device" x="14" y="122" width="46" height="30" rx="5"/>
+            <text class="sk-text" x="12" y="116">field generator</text>
+            <path class="sk-limb" d="M126 28 L186 80 L166 144 L202 150" stroke-linejoin="round"/>
+            <rect class="sk-sensor" x="150" y="48" width="12" height="12" rx="2"/>
+            <rect class="sk-sensor" x="170" y="106" width="12" height="12" rx="2"/>
+            <rect class="sk-sensor" x="178" y="141" width="12" height="12" rx="2"/>
+            <text class="sk-text" x="142" y="20">3-axis sensors</text>
           </svg>
-          <h3>Coil-coupling knee sleeve</h3>
-          <p>A knee sleeve holds one coil above the joint and one below. The magnetic coupling between them changes as the knee bends. An external field source could extend it to mapping the leg's joints in 3D.</p>
+          <h3>External electromagnetic tracking</h3>
+          <p>A field generator beside the child sets up a known magnetic field, and small 3-axis sensors on the thigh, shin and foot measure it to find each segment's position and orientation in 3D. It's the same principle surgical navigation systems use to track instruments.</p>
           <ul class="tradeoffs">
+            <li>Maps the leg's joints in 3D, not just one angle</li>
             <li>No camera, and no line of sight needed</li>
-            <li>One sleeve to put on</li>
-            <li>Needs calibration, and nearby metal such as a chair frame can distort the field</li>
+            <li>Needs a field generator and calibration, and nearby metal can distort the field</li>
           </ul>
         </article>
       </div>
-      <figcaption id="fig7-cap" class="fig-caption"><strong>Figure 7.</strong> Low-fidelity sketches of the three sensing concepts. Each will be scored against the weighted criteria in Figure 6.</figcaption>
+      <figcaption id="fig7-cap" class="fig-caption"><strong>Figure 7.</strong> Low-fidelity sketches of the three solutions I'm exploring. Each will be scored against the weighted criteria in Figure 6.</figcaption>
     </figure>
   </section>
 
@@ -430,7 +422,7 @@
     <div class="split">
       <div>
         <h2 id="role-h">My part</h2>
-        <p>As technical director, I coordinate our three technical subteams: human-machine interface; biomechanical interface and motion tracking; and gamification and data analysis. I also sit on the motion-tracking subteam, where my sensing research happens.</p>
+        <p>As technical director, I coordinate our three technical subteams: human-machine interface; biomechanical interface and motion tracking; and gamification and data analysis. Right now I'm leading the direction of our solution space: how we acquire motion data and interface it with the game.</p>
         <p class="team-credit">Team HHPS S17: Jovan Sohi, Oliver Hale, Danielle Mackay, Tomi Shittu, Gian Hombre and Isabella Unnsteinsdottir.</p>
       </div>
       <ul class="contrib">
@@ -440,7 +432,7 @@
         <li>Set up our Drive, README, client and supplier trackers, and Discord</li>
         <li>Organized the three technical subteams</li>
         <li>Converted our client's needs into measurable specifications and wrote that section of the design brief</li>
-        <li>Leading sensing research, including the coil-coupling concept</li>
+        <li>Leading the direction of our solution space, including the three solutions above</li>
         <li>Brought AI tools into our workflow, such as drafting meeting minutes</li>
       </ul>
     </div>

@@ -261,37 +261,49 @@
       { id: 'D', name: 'Integration across disciplines', b: 5, a: 2 },
       { id: 'E', name: 'Injury during testing', b: 4, a: 2 }
     ];
-    var W = 560, L = 240, RM = 26, TOP = 6, ROW = 34, BOTTOM = 30;
-    var H = TOP + data.length * ROW + BOTTOM;
-    function x(v) { return L + (W - L - RM) * v / 25; }
-    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'risk-svg', role: 'img', 'aria-labelledby': 'riskTitle riskDesc' });
-    var title = el('title', { id: 'riskTitle' }, svg);
-    title.textContent = 'Risk scores before and after mitigation, out of 25';
-    var desc = el('desc', { id: 'riskDesc' }, svg);
-    desc.textContent = data.map(function (d) { return d.name + ': ' + d.b + ' before, ' + d.a + ' after'; }).join('; ') + '.';
-    var axis = el('g', { 'class': 'axis' }, svg);
-    for (var v = 0; v <= 25; v += 5) {
-      el('line', { x1: x(v), x2: x(v), y1: TOP, y2: H - BOTTOM + 4, 'class': 'gridline' }, axis);
-      var t = el('text', { x: x(v), y: H - 9, 'text-anchor': 'middle' }, axis);
-      t.textContent = v;
+    function render(narrow) {
+      host.innerHTML = '';
+      // On phones each label sits above its row, so the text stays readable.
+      var W = narrow ? 360 : 560, L = narrow ? 10 : 240, RM = narrow ? 22 : 26, TOP = 6;
+      var ROW = narrow ? 50 : 34, BOTTOM = 30;
+      var H = TOP + data.length * ROW + BOTTOM;
+      function x(v) { return L + (W - L - RM) * v / 25; }
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'risk-svg', role: 'img', 'aria-labelledby': 'riskTitle riskDesc' });
+      var title = el('title', { id: 'riskTitle' }, svg);
+      title.textContent = 'Risk scores before and after mitigation, out of 25';
+      var desc = el('desc', { id: 'riskDesc' }, svg);
+      desc.textContent = data.map(function (d) { return d.name + ': ' + d.b + ' before, ' + d.a + ' after'; }).join('; ') + '.';
+      var axis = el('g', { 'class': 'axis' }, svg);
+      for (var v = 0; v <= 25; v += 5) {
+        el('line', { x1: x(v), x2: x(v), y1: TOP + (narrow ? 22 : 0), y2: H - BOTTOM + 4, 'class': 'gridline' }, axis);
+        var t = el('text', { x: x(v), y: H - 9, 'text-anchor': 'middle' }, axis);
+        t.textContent = v;
+      }
+      data.forEach(function (d, i) {
+        var top = TOP + i * ROW;
+        var y = narrow ? top + 34 : top + ROW / 2;
+        var row = el('g', { 'class': 'risk-row', tabindex: '0' }, svg);
+        var tt = el('title', null, row);
+        tt.textContent = 'Risk ' + d.id + ', ' + d.name + ': ' + d.b + ' before mitigation, ' + d.a + ' after (out of 25)';
+        el('rect', { x: 0, y: top, width: W, height: ROW, 'class': 'hit' }, row);
+        var lab = el('text', narrow ? { x: L - 2, y: top + 16 } : { x: 0, y: y + 4.5 }, row);
+        lab.textContent = d.name;
+        el('line', { x1: x(d.a), x2: x(d.b), y1: y, y2: y, 'class': 'conn' }, row);
+        el('circle', { cx: x(d.b), cy: y, r: 6.5, 'class': 'before' }, row);
+        el('circle', { cx: x(d.a), cy: y, r: 7.5, 'class': 'after' }, row);
+        var vb = el('text', { x: x(d.b) + 12, y: y + 4.5, 'class': 'val' }, row);
+        vb.textContent = d.b;
+        var va = el('text', { x: x(d.a) - 12, y: y + 4.5, 'text-anchor': 'end', 'class': 'val' }, row);
+        va.textContent = d.a;
+      });
+      host.appendChild(svg);
     }
-    data.forEach(function (d, i) {
-      var y = TOP + i * ROW + ROW / 2;
-      var row = el('g', { 'class': 'risk-row', tabindex: '0' }, svg);
-      var tt = el('title', null, row);
-      tt.textContent = 'Risk ' + d.id + ', ' + d.name + ': ' + d.b + ' before mitigation, ' + d.a + ' after (out of 25)';
-      el('rect', { x: 0, y: y - ROW / 2, width: W, height: ROW, 'class': 'hit' }, row);
-      var lab = el('text', { x: 0, y: y + 4.5 }, row);
-      lab.textContent = d.name;
-      el('line', { x1: x(d.a), x2: x(d.b), y1: y, y2: y, 'class': 'conn' }, row);
-      el('circle', { cx: x(d.b), cy: y, r: 6.5, 'class': 'before' }, row);
-      el('circle', { cx: x(d.a), cy: y, r: 7.5, 'class': 'after' }, row);
-      var vb = el('text', { x: x(d.b) + 12, y: y + 4.5, 'class': 'val' }, row);
-      vb.textContent = d.b;
-      var va = el('text', { x: x(d.a) - 12, y: y + 4.5, 'text-anchor': 'end', 'class': 'val' }, row);
-      va.textContent = d.a;
+    var narrow = host.clientWidth < 520;
+    render(narrow);
+    window.addEventListener('resize', function () {
+      var n = host.clientWidth < 520;
+      if (n !== narrow) { narrow = n; render(n); }
     });
-    host.appendChild(svg);
   }
 
   /* ---------------- Figure 9: roadmap ---------------- */

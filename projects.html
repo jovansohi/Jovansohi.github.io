@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Jovan Sohi</title>
-<meta name="description" content="Co-op, design team, course and personal hardware projects by Jovan Sohi: a generic subsea antenna canister, an AUV battery management system, a configurable Raspberry Pi HAT tester, a pipelined RISC-V processor, a 32-bit Verilog processor, a buck-boost supply and a dish antenna simulation.">
+<meta name="description" content="Co-op, design team, course and personal hardware projects by Jovan Sohi: a generic subsea antenna canister, an AUV battery management system, a configurable Raspberry Pi HAT tester, a pipelined RISC-V processor, a 32-bit Verilog processor, a buck-boost converter and a dish antenna simulation.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,7 @@
     <article class="panel project" id="tester">
       <p class="kind">Personal project, in progress</p>
       <h2>Configurable Pi HAT tester</h2>
-      <p>A custom, configurable hardware architecture hosted on a Raspberry Pi HAT, designed to test any electronic system. It integrates my <a href="#buck-boost">4-switch buck-boost supply</a>, which gives the tester an adjustable power source for the device under test.</p>
+      <p>A custom, configurable hardware architecture hosted on a Raspberry Pi HAT, designed to test any electronic system. It integrates my <a href="#buck-boost">4-switch buck-boost converter</a>, which gives the tester an adjustable power source for the device under test.</p>
       <ul class="chips"><li>Raspberry Pi</li><li>Configurable hardware</li><li>Power electronics</li><li>Test design</li></ul>
     </article>
 
@@ -49,15 +49,28 @@
     <article class="panel project" id="antenna">
       <p class="kind">Course project, antennas, December 2026</p>
       <h2>Dish antenna in AXIEM</h2>
-      <p>A parabolic dish antenna simulated in AXIEM. A dipole feed with a small reflector illuminates the dish, which I approximated as staircased rings across layers because AXIEM is a planar solver. I presented the design and its simulation results in a ten-minute talk.</p>
+      <p>A parabolic dish antenna simulated in AXIEM. A dipole feed with a small reflector illuminates the dish, which I approximated as staircased rings across layers because AXIEM is a planar solver. I compared its pattern at 20 GHz, at a higher frequency, and with the feed offset by 15 mm, which tilts the beam about 12° off axis. I presented the design and its simulation results in a ten-minute talk.</p>
       <ul class="chips"><li>AXIEM</li><li>Antenna design</li><li>EM simulation</li></ul>
+      <div class="shots">
+        <figure><a href="img/antenna/dish-model.jpg" target="_blank" rel="noopener"><img src="img/antenna/dish-model.jpg" alt="AXIEM model of the dish: coloured staircased rings forming a parabolic bowl, with the dipole feed above it" loading="lazy"></a><figcaption><strong>The model.</strong> A dipole feed (top) over a parabolic reflector built from staircased rings on stacked layers.</figcaption></figure>
+        <figure><a href="img/antenna/centred-feed-polar.png" target="_blank" rel="noopener"><img src="img/antenna/centred-feed-polar.png" alt="Polar plot of the centred-feed pattern at 20 GHz, with the main lobe pointing to 180 degrees" loading="lazy"></a><figcaption><strong>20 GHz, centred feed.</strong> Pattern cut at φ = 90° (Eφ, 10 dB per division). The main lobe points along the dish axis, at 180° on this plot.</figcaption></figure>
+        <figure><a href="img/antenna/centred-feed-3d.jpg" target="_blank" rel="noopener"><img src="img/antenna/centred-feed-3d.jpg" alt="3D radiation pattern at 20 GHz with one narrow main beam pointing straight up" loading="lazy"></a><figcaption><strong>20 GHz, centred feed.</strong> The 3D realized-gain pattern: most of the energy goes into one narrow main beam.</figcaption></figure>
+        <figure><a href="img/antenna/higher-frequency-3d.jpg" target="_blank" rel="noopener"><img src="img/antenna/higher-frequency-3d.jpg" alt="3D radiation pattern at a higher frequency with a narrower main beam and more side lobes" loading="lazy"></a><figcaption><strong>Higher frequency.</strong> The main beam narrows and more side lobes appear, because the same dish is now electrically larger.</figcaption></figure>
+        <figure><a href="img/antenna/offset-feed-3d.jpg" target="_blank" rel="noopener"><img src="img/antenna/offset-feed-3d.jpg" alt="3D radiation pattern with the feed offset, showing the main beam tilted to one side" loading="lazy"></a><figcaption><strong>Feed offset by 15 mm.</strong> The beam tilts off axis. Peak realized gain is about 24.9 dB.</figcaption></figure>
+        <figure><a href="img/antenna/offset-feed-polar.png" target="_blank" rel="noopener"><img src="img/antenna/offset-feed-polar.png" alt="Polar plot with the feed offset by 15 mm, with a marker at 24.85 dB and minus 168 degrees" loading="lazy"></a><figcaption><strong>Feed offset by 15 mm, H-plane cut.</strong> The peak, 24.85 dB, moves to −168°, about 12° off axis.</figcaption></figure>
+      </div>
     </article>
 
     <article class="panel project" id="buck-boost">
       <p class="kind">Course project, power electronics, fall 2026</p>
-      <h2>4-switch buck-boost supply</h2>
-      <p>A supply built around TI's LM5177 controller: 24 V in, with an output adjustable on the fly from 3.3 V to 48 V and a 60 W limit. The deliverables are the schematic, a PSIM simulation using the LM5176 model, and component selection, including separate MOSFET choices for the buck and boost legs. It's the power stage of my <a href="#tester">Pi HAT tester</a>, aimed at testing robotics and drone electronics such as GNSS modules and PLCs.</p>
+      <h2>4-switch buck-boost converter</h2>
+      <p>A 60 W synchronous buck-boost converter built around TI's LM5177 controller: 24 V in, with a digitally adjustable output from 3.3 V to 60 V. The deliverables are the schematic, a PSIM simulation using the LM5176 model, and component selection, including separate MOSFET choices for the buck and boost legs. I used PSIM to model inductor current ripple and output voltage ripple and choose an inductance that works across the whole output range. It's the power stage of my <a href="#tester">Pi HAT tester</a>, aimed at testing robotics and drone electronics such as GNSS modules and PLCs.</p>
       <ul class="chips"><li>Power electronics</li><li>Schematic design</li><li>PSIM</li><li>Component selection</li></ul>
+      <div class="shots wide">
+        <figure><a href="img/buck-boost/kicad-schematic.png" target="_blank" rel="noopener"><img src="img/buck-boost/kicad-schematic.png" alt="KiCad schematic of the buck-boost converter built around the LM5177 controller" loading="lazy"></a><figcaption><strong>KiCad schematic.</strong> The full supply around TI’s LM5177: 60 V CSD18543Q3A MOSFETs on the input leg, 100 V BSC070N10LS5ATMA1 MOSFETs on the output leg, a 22 µH inductor, 6 mΩ and 10 mΩ current-sense resistors, and lines for a microcontroller to set the output and read power-good.</figcaption></figure>
+        <figure><a href="img/buck-boost/psim-model.png" target="_blank" rel="noopener"><img src="img/buck-boost/psim-model.png" alt="PSIM model of the four-switch power stage with input filter, two half-bridges, inductor and output filter" loading="lazy"></a><figcaption><strong>PSIM model of the power stage.</strong> The input filter, the two half-bridges around the 22 µH inductor, current sensing and the output filter.</figcaption></figure>
+        <figure><a href="img/buck-boost/psim-results.png" target="_blank" rel="noopener"><img src="img/buck-boost/psim-results.png" alt="PSIM simulation plot from 10 to 15 milliseconds showing five flat voltage traces" loading="lazy"></a><figcaption><strong>PSIM results, 10 to 15 ms.</strong> Five steady traces, V1 to V5, at about 5, 19, 24, 30 and 60 V.</figcaption></figure>
+      </div>
     </article>
 
     <article class="panel project" id="processor">
@@ -70,6 +83,7 @@
       <figure class="wave-fig" aria-labelledby="wave-cap">
         <h3 class="fig-title">The processor running a 12-instruction test program</h3>
         <p class="legend"><span><i class="lg-box ex" aria-hidden="true"></i>Execute cycle</span><span><i class="lg-box fe" aria-hidden="true"></i>Fetch cycle</span><span><i class="lg-num" aria-hidden="true"></i>Instruction number</span><span><i class="lg-num skipped" aria-hidden="true"></i>Condition failed, skipped</span></p>
+        <p class="wave-hint">Scroll sideways to see the whole waveform.</p>
         <div class="wave-scroll">
 <svg class="wave" viewBox="0 0 980 316" role="img" aria-labelledby="waveTitle waveDesc">
 <title id="waveTitle">Simulation waveform of the 32-bit processor running a 12-instruction test program</title>
@@ -242,7 +256,7 @@
     </article>
 
     <article class="panel project" id="bms">
-      <p class="kind">Design team project, Okanagan Marine Robotics, October 2024 to March 2025 (project lead)</p>
+      <p class="kind">Design team project, UBC Okanagan Marine Robotics, October 2024 to March 2025 (project lead)</p>
       <h2>Battery management system</h2>
       <ul class="project-points">
         <li>Did the schematic capture and PCB layout for the first iteration of the AUV's battery monitor, built around TI's BQ76952 BMS IC</li>
@@ -268,11 +282,10 @@
       <p class="kind">Course project, UBC, March 2025</p>
       <h2>Heartbeat PPG sensor</h2>
       <ul class="project-points">
-        <li>Built a breadboard prototype from an optical sensor, a transimpedance amplifier, a comparator and a monostable multivibrator</li>
-        <li>Used LTspice for schematic capture and simulation to confirm the output met the project requirements</li>
-        <li>Moved the design onto a custom Altium PCB and hand-soldered the through-hole parts to make a working heartbeat monitor</li>
+        <li>Designed a functional PCB with an optical sensor, transimpedance amplifier, comparator and monostable multivibrator to detect heartbeats</li>
+        <li>Simulated the circuit in LTspice and on a breadboard prototype, verifying gain and waveforms with an oscilloscope</li>
       </ul>
-      <ul class="chips"><li>Analog front end</li><li>LTspice</li><li>Altium Designer</li><li>Soldering</li></ul>
+      <ul class="chips"><li>Analog front end</li><li>LTspice</li><li>Altium Designer</li><li>PCB design</li></ul>
     </article>
   </div>
 </main>
