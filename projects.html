@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Jovan Sohi</title>
-<meta name="description" content="Course and personal hardware projects by Jovan Sohi: a robotics QC tester, a 32-bit Verilog processor, a buck-boost supply and a dish antenna simulation.">
+<meta name="description" content="Course and personal hardware projects by Jovan Sohi: a configurable Raspberry Pi HAT tester, a 32-bit Verilog processor, a buck-boost supply and a dish antenna simulation.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,9 +34,9 @@
   <div class="project-list">
     <article class="panel project" id="tester">
       <p class="kind">Personal project, in progress</p>
-      <h2>Pi HAT tester for robotics parts</h2>
-      <p>A Raspberry Pi HAT for quality-control testing of third-party robotics components. A microcontroller handles control, and an FPGA (my Digilent CMOD S7) provides precise power-supply control and configurable communication channels. The Pi sets up a test from a part's datasheet, then logs data, stress-tests the part and watches for drift over long runs.</p>
-      <ul class="chips"><li>Raspberry Pi</li><li>Microcontroller</li><li>FPGA</li><li>Test automation</li></ul>
+      <h2>Configurable Pi HAT tester</h2>
+      <p>A custom, configurable hardware architecture hosted on a Raspberry Pi HAT, designed to test any electronic system. It integrates my <a href="#buck-boost">4-switch buck-boost supply</a>, which gives the tester an adjustable power source for the device under test.</p>
+      <ul class="chips"><li>Raspberry Pi</li><li>Configurable hardware</li><li>Power electronics</li><li>Test design</li></ul>
     </article>
 
     <article class="panel project" id="processor">
@@ -49,7 +49,7 @@
     <article class="panel project" id="buck-boost">
       <p class="kind">Course project, power electronics</p>
       <h2>4-switch buck-boost supply</h2>
-      <p>A supply built around TI's LM5177 controller: 24 V in, with an output adjustable on the fly from 3.3 V to 48 V and a 60 W limit. The deliverables are the schematic, a PSIM simulation using the LM5176 model, and component selection, including separate MOSFET choices for the buck and boost legs. I'm aiming it at bench-testing robotics and drone electronics such as GNSS modules and PLCs.</p>
+      <p>A supply built around TI's LM5177 controller: 24 V in, with an output adjustable on the fly from 3.3 V to 48 V and a 60 W limit. The deliverables are the schematic, a PSIM simulation using the LM5176 model, and component selection, including separate MOSFET choices for the buck and boost legs. It's the power stage of my <a href="#tester">Pi HAT tester</a>, aimed at testing robotics and drone electronics such as GNSS modules and PLCs.</p>
       <ul class="chips"><li>Power electronics</li><li>Schematic design</li><li>PSIM</li><li>Component selection</li></ul>
     </article>
 
