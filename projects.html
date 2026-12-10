@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Jovan Sohi</title>
+<meta name="description" content="Course and personal hardware projects by Jovan Sohi: a robotics QC tester, a 32-bit Verilog processor, a buck-boost supply and a dish antenna simulation.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap site-bar">
+    <a class="brand" href="index.html">Jovan Sohi</a>
+    <nav aria-label="Pages">
+      <a href="index.html">About me</a>
+      <a href="capstone.html">Capstone</a>
+      <a href="reflection.html">Reflection</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <header class="page-head">
+    <h1>Projects</h1>
+    <p class="lead">Course and personal projects outside my capstone. Each one says what I did and where it stands. For the capstone, see the <a href="capstone.html">capstone entry</a>.</p>
+  </header>
+
+  <div class="project-list">
+    <article class="panel project" id="tester">
+      <p class="kind">Personal project, in progress</p>
+      <h2>Pi HAT tester for robotics parts</h2>
+      <p>A Raspberry Pi HAT for quality-control testing of third-party robotics components. A microcontroller handles control, and an FPGA (my Digilent CMOD S7) provides precise power-supply control and configurable communication channels. The Pi sets up a test from a part's datasheet, then logs data, stress-tests the part and watches for drift over long runs.</p>
+      <ul class="chips"><li>Raspberry Pi</li><li>Microcontroller</li><li>FPGA</li><li>Test automation</li></ul>
+    </article>
+
+    <article class="panel project" id="processor">
+      <p class="kind">Course project, Advanced Digital System Design</p>
+      <h2>32-bit processor in Verilog</h2>
+      <p>A simple 32-bit processor built from a block diagram: 2<sup>16</sup> × 32 RAM, an ALU, a sixteen-register file, memory control and a load multiplexer. My part was the memory-access block, which I designed and simulated. Next, I plan to build a pipelined RISC-V core by hand and run it on my CMOD S7.</p>
+      <ul class="chips"><li>Verilog</li><li>Simulation</li><li>Computer architecture</li><li>FPGA</li></ul>
+    </article>
+
+    <article class="panel project" id="buck-boost">
+      <p class="kind">Course project, power electronics</p>
+      <h2>4-switch buck-boost supply</h2>
+      <p>A supply built around TI's LM5177 controller: 24 V in, with an output adjustable on the fly from 3.3 V to 48 V and a 60 W limit. The deliverables are the schematic, a PSIM simulation using the LM5176 model, and component selection, including separate MOSFET choices for the buck and boost legs. I'm aiming it at bench-testing robotics and drone electronics such as GNSS modules and PLCs.</p>
+      <ul class="chips"><li>Power electronics</li><li>Schematic design</li><li>PSIM</li><li>Component selection</li></ul>
+    </article>
+
+    <article class="panel project" id="antenna">
+      <p class="kind">Course project, antennas</p>
+      <h2>Dish antenna in AXIEM</h2>
+      <p>A parabolic dish antenna simulated in AXIEM. A dipole feed with a small reflector illuminates the dish, which I approximated as staircased rings across layers because AXIEM is a planar solver. I presented the design and its simulation results in a ten-minute talk.</p>
+      <ul class="chips"><li>AXIEM</li><li>Antenna design</li><li>EM simulation</li></ul>
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap next-page">
+    <p>Want to talk about any of these?</p>
+    <a class="next-link" href="mailto:jovanssohi@gmail.com">Email me</a>
+  </div>
+  <div class="wrap foot-meta"><p>Jovan Sohi, December 2026. More code on <a href="https://github.com/Jovansohi">GitHub</a>.</p></div>
+</footer>
+</body>
+</html>
