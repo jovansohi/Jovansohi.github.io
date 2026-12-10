@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Jovan Sohi</title>
-<meta name="description" content="Course and personal hardware projects by Jovan Sohi: a configurable Raspberry Pi HAT tester, a 32-bit Verilog processor, a buck-boost supply and a dish antenna simulation.">
+<meta name="description" content="Course and personal hardware projects by Jovan Sohi: a configurable Raspberry Pi HAT tester, a pipelined RISC-V processor, a 32-bit Verilog processor, a buck-boost supply and a dish antenna simulation.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,11 +39,181 @@
       <ul class="chips"><li>Raspberry Pi</li><li>Configurable hardware</li><li>Power electronics</li><li>Test design</li></ul>
     </article>
 
+    <article class="panel project" id="riscv">
+      <p class="kind">Personal project, in progress</p>
+      <h2>Pipelined RISC-V processor</h2>
+      <p>My solo follow-on to the group <a href="#processor">32-bit processor</a>. This time I'm designing the whole processor myself: a pipelined RISC-V core in Verilog that builds on what I learned from that project and from computer architecture. The goal is to implement it on my Digilent CMOD S7 FPGA.</p>
+      <ul class="chips"><li>RISC-V</li><li>Pipelining</li><li>Verilog</li><li>FPGA</li></ul>
+    </article>
+
     <article class="panel project" id="processor">
-      <p class="kind">Course project, Advanced Digital System Design</p>
+      <p class="kind">Group course project, Advanced Digital System Design</p>
       <h2>32-bit processor in Verilog</h2>
-      <p>A simple 32-bit processor built from a block diagram: 2<sup>16</sup> × 32 RAM, an ALU, a sixteen-register file, memory control and a load multiplexer. My part was the memory-access block, which I designed and simulated. Next, I plan to build a pipelined RISC-V core by hand and run it on my CMOD S7.</p>
-      <ul class="chips"><li>Verilog</li><li>Simulation</li><li>Computer architecture</li><li>FPGA</li></ul>
+      <p>A team-built 32-bit processor with an ARM-style instruction set: every instruction carries a 4-bit condition code that is checked against the N, Z, C and V flags before it runs. The datapath has 2<sup>16</sup> × 32 RAM, a sixteen-register bank, memory control, and an ALU that handles add, subtract, multiply, logic operations, move-immediate, compare, loads and stores, with a shifter on the second operand.</p>
+      <p>This was a group project. My parts were the memory-access module and its testbench, contributions to the top-level processor, and the top-level testbench, which runs a test program and checks every register, the flags and memory.</p>
+      <p><a href="https://github.com/jovansohi/Jovansohi.github.io/tree/main/processor-32bit">Browse the Verilog source and testbenches on GitHub</a></p>
+      <ul class="chips"><li>Verilog</li><li>Testbench design</li><li>Simulation</li><li>Computer architecture</li></ul>
+      <figure class="wave-fig" aria-labelledby="wave-cap">
+        <h3 class="fig-title">The processor running a 12-instruction test program</h3>
+        <p class="legend"><span><i class="lg-box ex" aria-hidden="true"></i>Execute cycle</span><span><i class="lg-box fe" aria-hidden="true"></i>Fetch cycle</span><span><i class="lg-num" aria-hidden="true"></i>Instruction number</span><span><i class="lg-num skipped" aria-hidden="true"></i>Condition failed, skipped</span></p>
+        <div class="wave-scroll">
+<svg class="wave" viewBox="0 0 980 316" role="img" aria-labelledby="waveTitle waveDesc">
+<title id="waveTitle">Simulation waveform of the 32-bit processor running a 12-instruction test program</title>
+<desc id="waveDesc">Each instruction takes two clock cycles, fetch then execute. The program counter steps from 0 to 12, the condition check fails only for instruction 11, a store happens only during instruction 10, and the flags change once, after the compare.</desc>
+<line class="grid" x1="118.0" y1="18" x2="118.0" y2="294"/>
+<text class="tick" x="118.0" y="308" text-anchor="middle">0 ns</text>
+<line class="grid" x1="201.2" y1="18" x2="201.2" y2="294"/>
+<text class="tick" x="201.2" y="308" text-anchor="middle">25 ns</text>
+<line class="grid" x1="284.4" y1="18" x2="284.4" y2="294"/>
+<text class="tick" x="284.4" y="308" text-anchor="middle">50 ns</text>
+<line class="grid" x1="367.6" y1="18" x2="367.6" y2="294"/>
+<text class="tick" x="367.6" y="308" text-anchor="middle">75 ns</text>
+<line class="grid" x1="450.8" y1="18" x2="450.8" y2="294"/>
+<text class="tick" x="450.8" y="308" text-anchor="middle">100 ns</text>
+<line class="grid" x1="534.0" y1="18" x2="534.0" y2="294"/>
+<text class="tick" x="534.0" y="308" text-anchor="middle">125 ns</text>
+<line class="grid" x1="617.2" y1="18" x2="617.2" y2="294"/>
+<text class="tick" x="617.2" y="308" text-anchor="middle">150 ns</text>
+<line class="grid" x1="700.4" y1="18" x2="700.4" y2="294"/>
+<text class="tick" x="700.4" y="308" text-anchor="middle">175 ns</text>
+<line class="grid" x1="783.6" y1="18" x2="783.6" y2="294"/>
+<text class="tick" x="783.6" y="308" text-anchor="middle">200 ns</text>
+<line class="grid" x1="866.8" y1="18" x2="866.8" y2="294"/>
+<text class="tick" x="866.8" y="308" text-anchor="middle">225 ns</text>
+<line class="grid" x1="950.0" y1="18" x2="950.0" y2="294"/>
+<text class="tick" x="950.0" y="308" text-anchor="middle">250 ns</text>
+<rect class="reset" x="118.0" y="18" width="20.0" height="276"/>
+<text class="tick" x="128.0" y="14" text-anchor="middle">reset</text>
+<text class="lab" x="0" y="45.0">clk</text>
+<text class="lab" x="0" y="83.0">Fetch / execute</text>
+<text class="lab" x="0" y="121.0">PC</text>
+<text class="lab" x="0" y="159.0">Instruction</text>
+<text class="lab" x="0" y="197.0">Condition passed</text>
+<text class="lab" x="0" y="235.0">Store to RAM</text>
+<text class="lab" x="0" y="273.0">Flags NZCV</text>
+<polyline class="sig clk" points="118.0,52 134.6,52 134.6,30 151.3,30 151.3,52 167.9,52 167.9,30 184.6,30 184.6,52 201.2,52 201.2,30 217.8,30 217.8,52 234.5,52 234.5,30 251.1,30 251.1,52 267.8,52 267.8,30 284.4,30 284.4,52 301.0,52 301.0,30 317.7,30 317.7,52 334.3,52 334.3,30 351.0,30 351.0,52 367.6,52 367.6,30 384.2,30 384.2,52 400.9,52 400.9,30 417.5,30 417.5,52 434.2,52 434.2,30 450.8,30 450.8,52 467.4,52 467.4,30 484.1,30 484.1,52 500.7,52 500.7,30 517.4,30 517.4,52 534.0,52 534.0,30 550.6,30 550.6,52 567.3,52 567.3,30 583.9,30 583.9,52 600.6,52 600.6,30 617.2,30 617.2,52 633.8,52 633.8,30 650.5,30 650.5,52 667.1,52 667.1,30 683.8,30 683.8,52 700.4,52 700.4,30 717.0,30 717.0,52 733.7,52 733.7,30 750.3,30 750.3,52 767.0,52 767.0,30 783.6,30 783.6,52 800.2,52 800.2,30 816.9,30 816.9,52 833.5,52 833.5,30 850.2,30 850.2,52 866.8,52 866.8,30 883.4,30 883.4,52 900.1,52 900.1,30 916.7,30 916.7,52 933.4,52 933.4,30 936.7,30"/>
+<path class="bus ph fe" d="M134.6 79.0 L138.6 68 L163.9 68 L167.9 79.0 L163.9 90 L138.6 90 Z"/>
+<text class="busv" x="151.3" y="83.0" text-anchor="middle">F</text>
+<path class="bus ph ex" d="M167.9 79.0 L171.9 68 L197.2 68 L201.2 79.0 L197.2 90 L171.9 90 Z"/>
+<text class="busv" x="184.6" y="83.0" text-anchor="middle">E</text>
+<path class="bus ph fe" d="M201.2 79.0 L205.2 68 L230.5 68 L234.5 79.0 L230.5 90 L205.2 90 Z"/>
+<text class="busv" x="217.8" y="83.0" text-anchor="middle">F</text>
+<path class="bus ph ex" d="M234.5 79.0 L238.5 68 L263.8 68 L267.8 79.0 L263.8 90 L238.5 90 Z"/>
+<text class="busv" x="251.1" y="83.0" text-anchor="middle">E</text>
+<path class="bus ph fe" d="M267.8 79.0 L271.8 68 L297.0 68 L301.0 79.0 L297.0 90 L271.8 90 Z"/>
+<text class="busv" x="284.4" y="83.0" text-anchor="middle">F</text>
+<path class="bus ph ex" d="M301.0 79.0 L305.0 68 L330.3 68 L334.3 79.0 L330.3 90 L305.0 90 Z"/>
+<text class="busv" x="317.7" y="83.0" text-anchor="middle">E</text>
+<path class="bus ph fe" d="M334.3 79.0 L338.3 68 L363.6 68 L367.6 79.0 L363.6 90 L338.3 90 Z"/>
+<text class="busv" x="351.0" y="83.0" text-anchor="middle">F</text>
+<path class="bus ph ex" d="M367.6 79.0 L371.6 68 L396.9 68 L400.9 79.0 L396.9 90 L371.6 90 Z"/>
+<text class="busv" x="384.2" y="83.0" text-anchor="middle">E</text>
+<path class="bus ph fe" d="M400.9 79.0 L404.9 68 L430.2 68 L434.2 79.0 L430.2 90 L404.9 90 Z"/>
+<text class="busv" x="417.5" y="83.0" text-anchor="middle">F</text>
+<path class="bus ph ex" d="M434.2 79.0 L438.2 68 L463.4 68 L467.4 79.0 L463.4 90 L438.2 90 Z"/>
+<text class="busv" x="450.8" y="83.0" text-anchor="middle">E</text>
+<path class="bus ph fe" d="M467.4 79.0 L471.4 68 L496.7 68 L500.7 79.0 L496.7 90 L471.4 90 Z"/>
+<text class="busv" x="484.1" y="83.0" text-anchor="middle">F</text>
+<path class="bus ph ex" d="M500.7 79.0 L504.7 68 L530.0 68 L534.0 79.0 L530.0 90 L504.7 90 Z"/>
+<text class="busv" x="517.4" y="83.0" text-anchor="middle">E</text>
+<path class="bus ph fe" d="M534.0 79.0 L538.0 68 L563.3 68 L567.3 79.0 L563.3 90 L538.0 90 Z"/>
+<text class="busv" x="550.6" y="83.0" text-anchor="middle">F</text>
+<path class="bus ph ex" d="M567.3 79.0 L571.3 68 L596.6 68 L600.6 79.0 L596.6 90 L571.3 90 Z"/>
+<text class="busv" x="583.9" y="83.0" text-anchor="middle">E</text>
+<path class="bus ph fe" d="M600.6 79.0 L604.6 68 L629.8 68 L633.8 79.0 L629.8 90 L604.6 90 Z"/>
+<text class="busv" x="617.2" y="83.0" text-anchor="middle">F</text>
+<path class="bus ph ex" d="M633.8 79.0 L637.8 68 L663.1 68 L667.1 79.0 L663.1 90 L637.8 90 Z"/>
+<text class="busv" x="650.5" y="83.0" text-anchor="middle">E</text>
+<path class="bus ph fe" d="M667.1 79.0 L671.1 68 L696.4 68 L700.4 79.0 L696.4 90 L671.1 90 Z"/>
+<text class="busv" x="683.8" y="83.0" text-anchor="middle">F</text>
+<path class="bus ph ex" d="M700.4 79.0 L704.4 68 L729.7 68 L733.7 79.0 L729.7 90 L704.4 90 Z"/>
+<text class="busv" x="717.0" y="83.0" text-anchor="middle">E</text>
+<path class="bus ph fe" d="M733.7 79.0 L737.7 68 L763.0 68 L767.0 79.0 L763.0 90 L737.7 90 Z"/>
+<text class="busv" x="750.3" y="83.0" text-anchor="middle">F</text>
+<path class="bus ph ex" d="M767.0 79.0 L771.0 68 L796.2 68 L800.2 79.0 L796.2 90 L771.0 90 Z"/>
+<text class="busv" x="783.6" y="83.0" text-anchor="middle">E</text>
+<path class="bus ph fe" d="M800.2 79.0 L804.2 68 L829.5 68 L833.5 79.0 L829.5 90 L804.2 90 Z"/>
+<text class="busv" x="816.9" y="83.0" text-anchor="middle">F</text>
+<path class="bus ph ex" d="M833.5 79.0 L837.5 68 L862.8 68 L866.8 79.0 L862.8 90 L837.5 90 Z"/>
+<text class="busv" x="850.2" y="83.0" text-anchor="middle">E</text>
+<path class="bus ph fe" d="M866.8 79.0 L870.8 68 L896.1 68 L900.1 79.0 L896.1 90 L870.8 90 Z"/>
+<text class="busv" x="883.4" y="83.0" text-anchor="middle">F</text>
+<path class="bus ph ex" d="M900.1 79.0 L904.1 68 L929.4 68 L933.4 79.0 L929.4 90 L904.1 90 Z"/>
+<text class="busv" x="916.7" y="83.0" text-anchor="middle">E</text>
+<path class="bus " d="M134.6 117.0 L138.6 106 L163.9 106 L167.9 117.0 L163.9 128 L138.6 128 Z"/>
+<text class="busv" x="151.3" y="121.0" text-anchor="middle">0</text>
+<path class="bus " d="M167.9 117.0 L171.9 106 L230.5 106 L234.5 117.0 L230.5 128 L171.9 128 Z"/>
+<text class="busv" x="201.2" y="121.0" text-anchor="middle">1</text>
+<path class="bus " d="M234.5 117.0 L238.5 106 L297.0 106 L301.0 117.0 L297.0 128 L238.5 128 Z"/>
+<text class="busv" x="267.8" y="121.0" text-anchor="middle">2</text>
+<path class="bus " d="M301.0 117.0 L305.0 106 L363.6 106 L367.6 117.0 L363.6 128 L305.0 128 Z"/>
+<text class="busv" x="334.3" y="121.0" text-anchor="middle">3</text>
+<path class="bus " d="M367.6 117.0 L371.6 106 L430.2 106 L434.2 117.0 L430.2 128 L371.6 128 Z"/>
+<text class="busv" x="400.9" y="121.0" text-anchor="middle">4</text>
+<path class="bus " d="M434.2 117.0 L438.2 106 L496.7 106 L500.7 117.0 L496.7 128 L438.2 128 Z"/>
+<text class="busv" x="467.4" y="121.0" text-anchor="middle">5</text>
+<path class="bus " d="M500.7 117.0 L504.7 106 L563.3 106 L567.3 117.0 L563.3 128 L504.7 128 Z"/>
+<text class="busv" x="534.0" y="121.0" text-anchor="middle">6</text>
+<path class="bus " d="M567.3 117.0 L571.3 106 L629.8 106 L633.8 117.0 L629.8 128 L571.3 128 Z"/>
+<text class="busv" x="600.6" y="121.0" text-anchor="middle">7</text>
+<path class="bus " d="M633.8 117.0 L637.8 106 L696.4 106 L700.4 117.0 L696.4 128 L637.8 128 Z"/>
+<text class="busv" x="667.1" y="121.0" text-anchor="middle">8</text>
+<path class="bus " d="M700.4 117.0 L704.4 106 L763.0 106 L767.0 117.0 L763.0 128 L704.4 128 Z"/>
+<text class="busv" x="733.7" y="121.0" text-anchor="middle">9</text>
+<path class="bus " d="M767.0 117.0 L771.0 106 L829.5 106 L833.5 117.0 L829.5 128 L771.0 128 Z"/>
+<text class="busv" x="800.2" y="121.0" text-anchor="middle">10</text>
+<path class="bus " d="M833.5 117.0 L837.5 106 L896.1 106 L900.1 117.0 L896.1 128 L837.5 128 Z"/>
+<text class="busv" x="866.8" y="121.0" text-anchor="middle">11</text>
+<path class="bus " d="M900.1 117.0 L904.1 106 L932.7 106 L936.7 117.0 L932.7 128 L904.1 128 Z"/>
+<text class="busv" x="918.4" y="121.0" text-anchor="middle">12</text>
+<rect class="inwin" x="167.9" y="143" width="33.3" height="24" rx="4"/>
+<text class="inum" x="184.6" y="159.5" text-anchor="middle">1</text>
+<rect class="inwin" x="234.5" y="143" width="33.3" height="24" rx="4"/>
+<text class="inum" x="251.1" y="159.5" text-anchor="middle">2</text>
+<rect class="inwin" x="301.0" y="143" width="33.3" height="24" rx="4"/>
+<text class="inum" x="317.7" y="159.5" text-anchor="middle">3</text>
+<rect class="inwin" x="367.6" y="143" width="33.3" height="24" rx="4"/>
+<text class="inum" x="384.2" y="159.5" text-anchor="middle">4</text>
+<rect class="inwin" x="434.2" y="143" width="33.3" height="24" rx="4"/>
+<text class="inum" x="450.8" y="159.5" text-anchor="middle">5</text>
+<rect class="inwin" x="500.7" y="143" width="33.3" height="24" rx="4"/>
+<text class="inum" x="517.4" y="159.5" text-anchor="middle">6</text>
+<rect class="inwin" x="567.3" y="143" width="33.3" height="24" rx="4"/>
+<text class="inum" x="583.9" y="159.5" text-anchor="middle">7</text>
+<rect class="inwin" x="633.8" y="143" width="33.3" height="24" rx="4"/>
+<text class="inum" x="650.5" y="159.5" text-anchor="middle">8</text>
+<rect class="inwin" x="700.4" y="143" width="33.3" height="24" rx="4"/>
+<text class="inum" x="717.0" y="159.5" text-anchor="middle">9</text>
+<rect class="inwin" x="767.0" y="143" width="33.3" height="24" rx="4"/>
+<text class="inum" x="783.6" y="159.5" text-anchor="middle">10</text>
+<rect class="inwin skipped" x="833.5" y="143" width="33.3" height="24" rx="4"/>
+<text class="inum skipped" x="850.2" y="159.5" text-anchor="middle">11</text>
+<rect class="inwin" x="900.1" y="143" width="33.3" height="24" rx="4"/>
+<text class="inum" x="916.7" y="159.5" text-anchor="middle">12</text>
+<polyline class="sig" points="118.0,204 134.6,204 134.6,182 833.5,182 833.5,204 866.8,204 866.8,182 936.7,182"/>
+<polyline class="sig store" points="118.0,242 134.6,242 134.6,242 767.0,242 767.0,220 800.2,220 800.2,242 833.5,242 833.5,242 936.7,242"/>
+<path class="bus " d="M134.6 269.0 L138.6 258 L596.6 258 L600.6 269.0 L596.6 280 L138.6 280 Z"/>
+<text class="busv" x="367.6" y="273.0" text-anchor="middle">0000</text>
+<path class="bus " d="M600.6 269.0 L604.6 258 L932.7 258 L936.7 269.0 L932.7 280 L604.6 280 Z"/>
+<text class="busv" x="768.6" y="273.0" text-anchor="middle">0010</text>
+</svg>
+        </div>
+<table class="trace"><thead><tr><th scope="col">#</th><th scope="col">Instruction</th><th scope="col">Result checked by my testbench</th></tr></thead><tbody>
+<tr><td>1</td><td><code>MOV R5, #13</code></td><td>R5 = 13</td></tr>
+<tr><td>2</td><td><code>MOV R2, #4</code></td><td>R2 = 4</td></tr>
+<tr><td>3</td><td><code>ADD R3, R5, R2, LSR #1</code></td><td>R3 = 15</td></tr>
+<tr><td>4</td><td><code>MULS R4, R3, R5</code></td><td>R4 = 195</td></tr>
+<tr><td>5</td><td><code>MOV R10, #256</code></td><td>R10 = 256</td></tr>
+<tr><td>6</td><td><code>MOV R7, #512</code></td><td>R7 = 512</td></tr>
+<tr><td>7</td><td><code>CMP R5, R2</code></td><td>flags NZCV = 0010</td></tr>
+<tr><td>8</td><td><code>EOR R12, R5, R2</code></td><td>R12 = 9</td></tr>
+<tr><td>9</td><td><code>SUB R11, R2, R5</code></td><td>R11 = -9</td></tr>
+<tr><td>10</td><td><code>STRGT R12, [R7]</code></td><td>RAM[512] = 9</td></tr>
+<tr class="skipped"><td>11</td><td><code>STRLE R11, [R10]</code></td><td>skipped: LE is false</td></tr>
+<tr><td>12</td><td><code>LDR R9, [R10]</code></td><td>R9 = 0</td></tr>
+</tbody></table>
+        <figcaption id="wave-cap"><strong>Simulation from my top-level testbench</strong> (Icarus Verilog). Each instruction takes two clock cycles, fetch then execute. The compare in step 7 sets the flags, so the conditional store in step 10 runs and the one in step 11 is skipped. After the program ends, the testbench checks every register, the flags and the RAM locations, and reports pass or fail for each.</figcaption>
+      </figure>
     </article>
 
     <article class="panel project" id="buck-boost">
