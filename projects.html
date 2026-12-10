@@ -28,32 +28,10 @@
 <main id="main" class="wrap">
   <header class="page-head">
     <h1>Projects</h1>
-    <p class="lead">Co-op, design team, course and personal projects outside my capstone. Each one says what I did and where it stands. For the capstone, see the <a href="capstone.html">capstone entry</a>.</p>
+    <p class="lead">Co-op, design team, course and personal projects outside my capstone. Current projects come first, then finished ones, newest first. For the capstone, see the <a href="capstone.html">capstone entry</a>.</p>
   </header>
 
   <div class="project-list">
-    <article class="panel project" id="canister">
-      <p class="kind">Co-op project, Cellula Robotics, September 2025</p>
-      <h2>Generic subsea antenna canister</h2>
-      <ul class="project-points">
-        <li>Spearheaded the electrical design of a generic antenna canister, meeting critical safety requirements and reducing its volume by 20%</li>
-        <li>Designed a GNSS PCB in KiCad with 100 Mbit/s Ethernet and 100 W power distribution, with power priority for the UPS</li>
-        <li>Designed a 2-layer serial-to-Ethernet server PCB in KiCad, with an isolated power supply and RS-232 communication</li>
-      </ul>
-      <ul class="chips"><li>KiCad</li><li>PCB design</li><li>Power distribution</li><li>Ethernet</li><li>RS-232</li></ul>
-    </article>
-
-    <article class="panel project" id="bms">
-      <p class="kind">Design team project, Okanagan Marine Robotics, October 2024 to March 2025 (project lead)</p>
-      <h2>Battery management system</h2>
-      <ul class="project-points">
-        <li>Did the schematic capture and PCB layout for the first iteration of the AUV's battery monitor, built around TI's BQ76952 BMS IC</li>
-        <li>Split the power planes across 6 layers to limit copper losses at a 16.8 V, 120 A draw and to isolate the ICs</li>
-        <li>Ran Altium Designer power simulations to confirm thermal management and load capability</li>
-      </ul>
-      <ul class="chips"><li>Altium Designer</li><li>Battery management</li><li>High-current PCB layout</li><li>Power simulation</li></ul>
-    </article>
-
     <article class="panel project" id="tester">
       <p class="kind">Personal project, in progress</p>
       <h2>Configurable Pi HAT tester</h2>
@@ -68,8 +46,22 @@
       <ul class="chips"><li>RISC-V</li><li>Pipelining</li><li>Verilog</li><li>FPGA</li></ul>
     </article>
 
+    <article class="panel project" id="antenna">
+      <p class="kind">Course project, antennas, December 2026</p>
+      <h2>Dish antenna in AXIEM</h2>
+      <p>A parabolic dish antenna simulated in AXIEM. A dipole feed with a small reflector illuminates the dish, which I approximated as staircased rings across layers because AXIEM is a planar solver. I presented the design and its simulation results in a ten-minute talk.</p>
+      <ul class="chips"><li>AXIEM</li><li>Antenna design</li><li>EM simulation</li></ul>
+    </article>
+
+    <article class="panel project" id="buck-boost">
+      <p class="kind">Course project, power electronics, fall 2026</p>
+      <h2>4-switch buck-boost supply</h2>
+      <p>A supply built around TI's LM5177 controller: 24 V in, with an output adjustable on the fly from 3.3 V to 48 V and a 60 W limit. The deliverables are the schematic, a PSIM simulation using the LM5176 model, and component selection, including separate MOSFET choices for the buck and boost legs. It's the power stage of my <a href="#tester">Pi HAT tester</a>, aimed at testing robotics and drone electronics such as GNSS modules and PLCs.</p>
+      <ul class="chips"><li>Power electronics</li><li>Schematic design</li><li>PSIM</li><li>Component selection</li></ul>
+    </article>
+
     <article class="panel project" id="processor">
-      <p class="kind">Group course project, Advanced Digital System Design</p>
+      <p class="kind">Group course project, Advanced Digital System Design, fall 2026</p>
       <h2>32-bit processor in Verilog</h2>
       <p>A team-built 32-bit processor with an ARM-style instruction set: every instruction carries a 4-bit condition code that is checked against the N, Z, C and V flags before it runs. The datapath has 2<sup>16</sup> × 32 RAM, a sixteen-register bank, memory control, and an ALU that handles add, subtract, multiply, logic operations, move-immediate, compare, loads and stores, with a shifter on the second operand.</p>
       <p>This was a group project. My parts were the memory-access module and its testbench, contributions to the top-level processor, and the top-level testbench, which runs a test program and checks every register, the flags and memory.</p>
@@ -238,18 +230,26 @@
       </figure>
     </article>
 
-    <article class="panel project" id="buck-boost">
-      <p class="kind">Course project, power electronics</p>
-      <h2>4-switch buck-boost supply</h2>
-      <p>A supply built around TI's LM5177 controller: 24 V in, with an output adjustable on the fly from 3.3 V to 48 V and a 60 W limit. The deliverables are the schematic, a PSIM simulation using the LM5176 model, and component selection, including separate MOSFET choices for the buck and boost legs. It's the power stage of my <a href="#tester">Pi HAT tester</a>, aimed at testing robotics and drone electronics such as GNSS modules and PLCs.</p>
-      <ul class="chips"><li>Power electronics</li><li>Schematic design</li><li>PSIM</li><li>Component selection</li></ul>
+    <article class="panel project" id="canister">
+      <p class="kind">Co-op project, Cellula Robotics, September 2025</p>
+      <h2>Generic subsea antenna canister</h2>
+      <ul class="project-points">
+        <li>Spearheaded the electrical design of a generic antenna canister, meeting critical safety requirements and reducing its volume by 20%</li>
+        <li>Designed a GNSS PCB in KiCad with 100 Mbit/s Ethernet and 100 W power distribution, with power priority for the UPS</li>
+        <li>Designed a 2-layer serial-to-Ethernet server PCB in KiCad, with an isolated power supply and RS-232 communication</li>
+      </ul>
+      <ul class="chips"><li>KiCad</li><li>PCB design</li><li>Power distribution</li><li>Ethernet</li><li>RS-232</li></ul>
     </article>
 
-    <article class="panel project" id="antenna">
-      <p class="kind">Course project, antennas</p>
-      <h2>Dish antenna in AXIEM</h2>
-      <p>A parabolic dish antenna simulated in AXIEM. A dipole feed with a small reflector illuminates the dish, which I approximated as staircased rings across layers because AXIEM is a planar solver. I presented the design and its simulation results in a ten-minute talk.</p>
-      <ul class="chips"><li>AXIEM</li><li>Antenna design</li><li>EM simulation</li></ul>
+    <article class="panel project" id="bms">
+      <p class="kind">Design team project, Okanagan Marine Robotics, October 2024 to March 2025 (project lead)</p>
+      <h2>Battery management system</h2>
+      <ul class="project-points">
+        <li>Did the schematic capture and PCB layout for the first iteration of the AUV's battery monitor, built around TI's BQ76952 BMS IC</li>
+        <li>Split the power planes across 6 layers to limit copper losses at a 16.8 V, 120 A draw and to isolate the ICs</li>
+        <li>Ran Altium Designer power simulations to confirm thermal management and load capability</li>
+      </ul>
+      <ul class="chips"><li>Altium Designer</li><li>Battery management</li><li>High-current PCB layout</li><li>Power simulation</li></ul>
     </article>
 
     <article class="panel project" id="bldc">
